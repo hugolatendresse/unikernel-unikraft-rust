@@ -1,0 +1,36 @@
+spec: v0.6
+
+name: helloworld-rust-persistent
+
+runtime: base:latest
+
+# TODO while specify a Dockerfile as a rootfs?
+rootfs: ./Dockerfile.pers
+
+cmd: ["/helloworld"]
+
+volumes:
+  - ./persistent_data:/data
+
+# Claude claims the base:latest runtime already has 9 support enabled, so we don't need
+# the whole unikraft config below 
+#
+#targets:
+#  - platform: qemu
+#    architecture: x86_64
+#
+#unikraft:
+#  version: stable
+#  kconfig:
+#    # Enable VFS subsystem (required for filesystem support)
+#    CONFIG_LIBVFSCORE: 'y'
+#    
+#    # Enable 9P filesystem driver (for persistent volumes)
+#    CONFIG_LIBUK9P: 'y'
+#    CONFIG_LIB9PFS: 'y'
+#    
+#    # Enable FSTAB for dynamic volume mounting
+#    CONFIG_LIBVFSCORE_FSTAB: 'y'
+#    
+#    # Additional useful configs
+#    CONFIG_LIBRAMFS: 'y'

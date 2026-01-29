@@ -2,10 +2,10 @@ FROM rust:1.75.0-bookworm AS build
 
 WORKDIR /src
 
-COPY ./helloworld.rs /src/helloworld.rs
+COPY ./helloworld_persistent.rs /src/helloworld_persistent.rs
 
 RUN set -xe; \
-    rustc -o /helloworld /src/helloworld.rs
+    rustc -o /helloworld /src/helloworld_persistent.rs
 
 FROM scratch
 
