@@ -1,1 +1,1 @@
-Hello from host!
+this is some text inside persistent_data/test.txt

@@ -14,9 +14,10 @@ Finally the cmd in the Kraftfile refers to the object file.
 * Commands to run *
 
 For the basic example, can run:
+newgrp docker
+kraft run --kraftfile Kraftfile.eph
 
 
-
-For the persistent example, can run this, which correctly reads and writes to persistent storage:
+For the persistent example, can run this, which correctly reads and writes to persistent:
 newgrp docker
 kraft run --kraftfile Kraftfile.pers --rm -M 128M
