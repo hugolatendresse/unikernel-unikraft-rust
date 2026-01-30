@@ -1,0 +1,23 @@
+* How this works *
+
+When doing `kraft run`, you can specify a Kraftfile to use.
+
+The Kraftfile specifies a Dockerfile.
+
+The Dockerfile specifies which .rs to compile and RUN and how to call it (with the -o argument).
+The COPY argument also specifies to move that object file.
+
+Finally the cmd in the Kraftfile refers to the object file. 
+
+
+
+* Commands to run *
+
+For the basic example, can run:
+newgrp docker
+kraft run --kraftfile Kraftfile.eph
+
+
+For the persistent example, can run this, which correctly reads and writes to persistent:
+newgrp docker
+kraft run --kraftfile Kraftfile.pers --rm -M 128M

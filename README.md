@@ -20,7 +20,7 @@ Use `kraft` to run the image and start a Unikraft instance:
 ```bash
 newgrp docker
 docker ps # just to check if returns docker column names
-kraft run
+kraft run --kraftfile Kraftfile.pers --rm -M 128M
 ```
 
 You should see a "Bye, world, from rust 🦀!" message.
@@ -57,7 +57,9 @@ kraft run --rm --plat qemu --arch x86_64 -M 512M .
 Mixing invocations of `kraft` and `sudo` can lead to unexpected behavior.
 Read more about how to start `kraft` without `sudo` at [https://unikraft.org/sudoless](https://unikraft.org/sudoless).
 
+
 ## Learn More
 
 - [How to run unikernels locally](https://unikraft.org/docs/cli/running)
 - [Building `Dockerfile` Images with `BuildKit`](https://unikraft.org/guides/building-dockerfile-images-with-buildkit)
+- [Filesystem documentation](https://unikraft.org/docs/cli/filesystem)
